@@ -6,7 +6,7 @@
 
 One day of world news, Thursday 26 November 2026, as a single image: two tankers reported hit by sea mines in the
 Strait of Hormuz, EU leaders split over a €45bn loan for Ukraine, Ebola passing 12,000 cases in DR Congo, six smaller
-drawn stories and a column of short items for each of seven regions. Every story was dated 26 Nov by its outlet.
+drawn stories and a column of short items for each of seven regions (52 stories in all). Every story was dated 26 Nov by its outlet.
 
 - `src/stories.mjs`: the day's stories with their map positions
 - `src/scenes.mjs`: the nine original drawings

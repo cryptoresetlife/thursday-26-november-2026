@@ -86,18 +86,18 @@ export const SCENES = {
     <path d="M100 56l8 14M106 57l12 13" stroke="#333" stroke-width="1.2"/>
     ${say(154, 66, 10, '100th', 'text-anchor="end" fill="${c}"')}`),
 
-  // three capitals answer Washington
+  // Beijing, Tokyo and Singapore answer Washington
   reply: (c) => {
     const b = (x, w, name) => `<rect x="${x}" y="8" width="${w}" height="26" rx="6" fill="#fff" stroke="${c}" stroke-width="2"/>
       <path d="M${x + 12} 34l4 9 7-9z" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="${x + 11}" y="31" width="13" height="4" fill="#fff"/>
       ${say(x + w / 2, 26, 11, name, 'text-anchor="middle" fill="#222"')}`;
-    return frame(160, 70, '#f3ecf8', `${b(4, 50, 'CHINA')}${b(58, 48, 'JAPAN')}${b(110, 46, 'BRAZIL')}
+    return frame(160, 70, '#f3ecf8', `${b(4, 50, 'CHINA')}${b(58, 48, 'JAPAN')}${b(110, 46, 'S’PORE')}
       ${say(80, 63, 15, 'NO TO US TARIFFS', 'text-anchor="middle" fill="#c2452d"')}`);
   },
 
   // green bars back above the line
   rebound: () => {
-    const bars = [['TPE', 2.5], ['HK', 1.19], ['TYO', 0.84], ['SEL', 0.29]];
+    const bars = [['TPE', 2.5], ['DAX', 2.14], ['FTSE', 1.8], ['HK', 1.19]];
     return frame(160, 70, '#e7f3ea', `<line x1="6" y1="56" x2="154" y2="56" stroke="#333" stroke-width="1.5"/>` + bars.map(([n, v], i) => {
       const x = 12 + i * 37, t = v * 16;
       return `<rect x="${x}" y="${56 - t}" width="24" height="${t}" fill="#2f8f5b"/>${say(x + 12, 67, 9, n, 'text-anchor="middle" fill="#333"')}

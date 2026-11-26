@@ -12,6 +12,7 @@ drawn stories and a column of short items for each of seven regions (43 stories 
 - `src/scenes.mjs`: the fifteen original drawings
 - `src/dotmap.mjs`: a hand-written dot-matrix world map
 - `src/render.mjs`: builds the page and renders `entry.png` (1024×1024) with headless Chrome
+- `src/palette.mjs`: re-packs the render as a 256-colour PNG (about 100 KB)
 - `main.ts`: the entry program; copies `entry.png` to the output directory, no network
 
 ## Run it

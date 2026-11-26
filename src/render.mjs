@@ -77,7 +77,7 @@ header{height:122px;background:#12223b;color:#fff;display:flex;align-items:cente
 .globe{flex:none}
 .no{display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;color:#fff;font-size:10px;font-weight:800;text-align:center;margin-right:4px;padding:0 3px;vertical-align:1px}
 .leads{display:grid;grid-template-columns:416px 1fr 1fr;gap:12px;padding:10px 14px 0}
-.leads .scene svg{display:block;width:100%;height:170px;border-radius:4px}
+.leads .scene svg{display:block;width:100%;height:168px;border-radius:4px}
 .slug{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:5px}
 .leads h2{font-family:Georgia,serif;line-height:1.06;margin:2px 0 3px}
 .first h2{font-size:29px}.second h2{font-size:21px}

@@ -104,4 +104,58 @@ export const SCENES = {
         ${say(x + 12, 52 - t, 10, '+' + v, 'text-anchor="middle" fill="#1d6b40"')}`;
     }).join(''));
   },
+
+  // storm cloud, lightning and a dead power line
+  outage: (c) => frame(160, 70, '#2b3440', `
+    <g fill="#8792a0"><circle cx="30" cy="18" r="13"/><circle cx="50" cy="13" r="16"/><circle cx="72" cy="19" r="12"/><rect x="20" y="18" width="62" height="13" rx="6"/></g>
+    <path d="M52 30l-12 18h9l-6 18 20-24h-10l7-12z" fill="#ffd23f"/>
+    <path d="M118 66v-40M106 34h24M110 44h16M118 26l-12 8M118 26l12 8" stroke="#c9d4e3" stroke-width="2.5" fill="none"/>
+    <path d="M86 40q16 8 20-6M130 34q14 14 30 6" stroke="#c9d4e3" stroke-width="1.5" fill="none"/>
+    ${say(154, 20, 17, '800,000', 'text-anchor="end" fill="#fff"')}
+    <rect y="66" width="160" height="4" fill="${c}"/>`),
+
+  // a drone shot down over the Gulf
+  drones: (c) => frame(160, 70, '#f6e3d5', `
+    <path d="M10 66h140" stroke="#8a6a4f" stroke-width="3"/>
+    <rect x="16" y="46" width="30" height="20" fill="#b9a48f"/><rect x="50" y="38" width="22" height="28" fill="#cdb9a3"/><rect x="24" y="34" width="6" height="12" fill="#8a6a4f"/>
+    <g transform="translate(112 26) rotate(18)"><path d="M-22 0h44l-8 5h-28z" fill="#30343b"/><path d="M-6 0l-10-13h7l11 13zM10 2l8 8h-6l-7-8z" fill="#30343b"/></g>
+    <g transform="translate(88 30)" fill="${c}"><path d="M0-15l4 10 11-3-8 8 8 8-11-3-4 10-4-10-11 3 8-8-8-8 11 3z"/></g>
+    <circle cx="88" cy="30" r="5" fill="#ffd23f"/>
+    <path d="M92 40l6 22M84 40l-4 22" stroke="#30343b" stroke-width="1.5" stroke-dasharray="3 3"/>`),
+
+  // a ballot box with the vote pushed two years on
+  ballot: (c) => frame(160, 70, '#fbf0d9', `
+    <rect x="14" y="30" width="56" height="34" fill="${c}"/><rect x="28" y="27" width="28" height="5" fill="#5b3a12"/>
+    <rect x="33" y="8" width="18" height="22" fill="#fff" stroke="#5b3a12" stroke-width="1.5" transform="rotate(10 42 19)"/>
+    <path d="M20 36l44 22M64 36l-44 22" stroke="#c2452d" stroke-width="5"/>
+    <path d="M78 48h16m-7-6l7 6-7 6" fill="none" stroke="#5b3a12" stroke-width="3"/>
+    ${say(154, 26, 12, '6 DEC 2026', 'text-anchor="end" fill="#8a6a4f" text-decoration="line-through"')}
+    ${say(154, 56, 22, '2028', 'text-anchor="end" fill="#5b3a12"')}`),
+
+  // a flooded mine shaft
+  mineflood: (c) => frame(160, 70, '#3b332c', `
+    <path d="M0 70V24l30-14 34 10 30-12 36 12 30-8v58z" fill="#5a4c3e"/>
+    <path d="M50 70V36q22-18 44 0v34z" fill="#17191d"/>
+    <path d="M46 70V36M98 70V36M42 36h60" stroke="#c9861a" stroke-width="5"/>
+    <path d="M50 54q6-5 11 0t11 0 11 0 11 0v16H50z" fill="#1f6f95"/>
+    ${say(152, 34, 24, '13', 'text-anchor="end" fill="#fff"')}${say(152, 48, 10, 'DEAD', 'text-anchor="end" fill="#ffd23f"')}
+    ${say(152, 62, 10, '13 MISSING', 'text-anchor="end" fill="#fff"')}<rect y="67" width="160" height="3" fill="${c}"/>`),
+
+  // the scoreboard in Detroit
+  gridiron: (c) => frame(160, 70, '#1f4d2e', `
+    <path d="M0 58h160M20 58v12M60 58v12M100 58v12M140 58v12" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+    <rect x="10" y="8" width="140" height="40" rx="4" fill="#111" stroke="${c}" stroke-width="2"/>
+    ${say(22, 26, 11, 'BEARS', 'fill="#fff"')}${say(22, 42, 11, 'LIONS', 'fill="#fff"')}
+    ${say(104, 27, 16, '39', 'text-anchor="end" fill="#ffd23f"')}${say(104, 43, 16, '35', 'text-anchor="end" fill="#ffd23f"')}
+    <g transform="translate(128 28) rotate(-25)"><ellipse rx="13" ry="8" fill="#8a4b22"/><path d="M-6 0h12M-3-3v6M0-3v6M3-3v6" stroke="#fff" stroke-width="1.2"/></g>`),
+
+  // two kings and a shared point
+  chess: (c) => {
+    const king = (x, fill) => `<g transform="translate(${x} 0)" fill="${fill}" stroke="#222" stroke-width="1.5">
+      <path d="M-3 8h6M0 5v8" fill="none" stroke-width="2.5"/><path d="M-9 20q9-10 18 0l-4 26h-10z"/><rect x="-13" y="46" width="26" height="8" rx="2"/></g>`;
+    let board = '';
+    for (let i = 0; i < 8; i++) board += `<rect x="${i * 20}" y="58" width="20" height="12" fill="${i % 2 ? '#e9dcc3' : '#7a5a3a'}"/>`;
+    return frame(160, 70, '#ede6f2', `${board}${king(30, '#fff')}${king(130, '#30343b')}
+      ${say(80, 36, 22, '½–½', `text-anchor="middle" fill="${c}"`)}${say(80, 50, 9, 'GAME 3', 'text-anchor="middle" fill="#333"')}`);
+  },
 };

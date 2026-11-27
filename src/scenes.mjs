@@ -111,7 +111,7 @@ export const SCENES = {
     <path d="M52 30l-12 18h9l-6 18 20-24h-10l7-12z" fill="#ffd23f"/>
     <path d="M118 66v-40M106 34h24M110 44h16M118 26l-12 8M118 26l12 8" stroke="#c9d4e3" stroke-width="2.5" fill="none"/>
     <path d="M86 40q16 8 20-6M130 34q14 14 30 6" stroke="#c9d4e3" stroke-width="1.5" fill="none"/>
-    ${say(154, 20, 17, '800,000', 'text-anchor="end" fill="#fff"')}
+    ${say(154, 20, 17, '900,000', 'text-anchor="end" fill="#fff"')}
     <rect y="66" width="160" height="4" fill="${c}"/>`),
 
   // a drone shot down over the Gulf
@@ -141,13 +141,15 @@ export const SCENES = {
     ${say(152, 34, 24, '13', 'text-anchor="end" fill="#fff"')}${say(152, 48, 10, 'DEAD', 'text-anchor="end" fill="#ffd23f"')}
     ${say(152, 62, 10, '13 MISSING', 'text-anchor="end" fill="#fff"')}<rect y="67" width="160" height="3" fill="${c}"/>`),
 
-  // the scoreboard in Detroit
-  gridiron: (c) => frame(160, 70, '#1f4d2e', `
-    <path d="M0 58h160M20 58v12M60 58v12M100 58v12M140 58v12" stroke="#fff" stroke-width="1.5" opacity=".7"/>
-    <rect x="10" y="8" width="140" height="40" rx="4" fill="#111" stroke="${c}" stroke-width="2"/>
-    ${say(22, 26, 11, 'BEARS', 'fill="#fff"')}${say(22, 42, 11, 'LIONS', 'fill="#fff"')}
-    ${say(104, 27, 16, '39', 'text-anchor="end" fill="#ffd23f"')}${say(104, 43, 16, '35', 'text-anchor="end" fill="#ffd23f"')}
-    <g transform="translate(128 28) rotate(-25)"><ellipse rx="13" ry="8" fill="#8a4b22"/><path d="M-6 0h12M-3-3v6M0-3v6M3-3v6" stroke="#fff" stroke-width="1.2"/></g>`),
+  // one scoreboard for the three Thanksgiving games, winners first
+  gridiron: (c) => {
+    const line = (y, won, score, lost) => say(14, y, 10, won, 'fill="#fff"') + say(80, y, 12.5, score, 'text-anchor="middle" fill="#ffd23f"')
+      + say(146, y, 10, lost, 'text-anchor="end" fill="#aab4c0"');
+    return frame(160, 70, '#1f4d2e', `
+    <path d="M0 62h160M20 62v8M60 62v8M100 62v8M140 62v8" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+    <rect x="8" y="5" width="144" height="52" rx="4" fill="#111" stroke="${c}" stroke-width="2"/>
+    ${line(20, 'BEARS', '39–35', 'LIONS')}${line(36, 'EAGLES', '39–38', 'DALLAS')}${line(52, 'BILLS', '13–10', 'CHIEFS')}`);
+  },
 
   // two kings and a shared point
   chess: (c) => {
